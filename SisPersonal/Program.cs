@@ -1,5 +1,5 @@
 ﻿using EspacioPersonal;
 Empleado empleado1 = new Empleado();
-empleado1.SetCargo(1);
+empleado1.SetCargo(0);
 Console.WriteLine("Cargo: "+empleado1.GetCargo());
 

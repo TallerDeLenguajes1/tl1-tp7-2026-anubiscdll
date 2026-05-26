@@ -52,7 +52,7 @@ namespace EspacioPersonal {
         public string GetCargo(){
             return cargo.ToString();
         }
-        public string SetCargo(int indice){
+        public void SetCargo(int indice){
         switch (indice){
             case 0:
                 cargo = Cargos.Auxiliar.ToString();
