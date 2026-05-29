@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Runtime.InteropServices;
 using EspacioPersonal;
 Empleado empleado1 = new Empleado();
 empleado1.SetCargo(2);
@@ -53,3 +54,31 @@ empleados[2].SetEstadoCivil('S');
 empleados[2].SetFechaIngreso(new DateTime(2022, 03, 10));
 empleados[2].SetFechaNacimiento(new DateTime(1995, 12, 02));
 empleados[2].SetSueldoBasico(120);
+
+double montoTotal = 0;
+for (int i = 0; i < 3; i++)
+{
+    montoTotal += empleados[i].Salario();
+}
+Console.WriteLine($"El monto total pagado en salario a los 3 empleados es: {montoTotal} ");
+
+int max = 0, maxIndex = 0;
+for (int i = 0; i < 3; i++)
+{
+    if (empleados[i].edad() > max)
+    {
+        max = empleados[i].edad();
+        maxIndex = i;
+    }
+}
+Console.WriteLine("Nombre: " + empleados[maxIndex].GetNombre());
+Console.WriteLine("Apellido: " + empleados[maxIndex].GetApellido());
+Console.WriteLine("Cargo: " + empleados[maxIndex].GetCargo());
+Console.WriteLine("Estado civil: " + empleados[maxIndex].GetEstadoCivil());
+Console.WriteLine("Fecha ingreso: " + empleados[maxIndex].GetFechaIngreso());
+Console.WriteLine("Fecha de nacimiento: " + empleados[maxIndex].GetFechaNacimiento());
+Console.WriteLine("Sueldo: " + empleados[maxIndex].GetSueldoBasico());
+Console.WriteLine("Antiguedad: " + empleados[maxIndex].antiguedad());
+Console.WriteLine("Edad: " + empleados[maxIndex].edad());
+Console.WriteLine("Años hasta jubilacion: " + empleados[maxIndex].jubilacion());
+Console.WriteLine("Salario: " + empleados[maxIndex].Salario());
